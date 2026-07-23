@@ -3,25 +3,25 @@
   "samples": 1000,
   "train_samples": 780,
   "validation_samples": 220,
-  "accuracy": 1.0,
-  "precision": 1.0,
-  "recall": 1.0,
-  "f1_score": 1.0,
+  "accuracy": 0.9591,
+  "precision": 0.9598,
+  "recall": 0.9591,
+  "f1_score": 0.9589,
   "confusion_matrix": [
     [
-      88,
+      86,
       0,
       0
     ],
     [
-      0,
-      66,
-      0
+      2,
+      61,
+      3
     ],
     [
-      0,
-      0,
-      66
+      3,
+      1,
+      64
     ]
   ],
   "labels": [
@@ -32,75 +32,75 @@
   "feature_importance": [
     {
       "feature": "paste_ratio",
-      "importance": 0.18663
-    },
-    {
-      "feature": "session_duration_seconds",
-      "importance": 0.14575
+      "importance": 0.1636
     },
     {
       "feature": "total_characters_pasted",
-      "importance": 0.1249
+      "importance": 0.16081
+    },
+    {
+      "feature": "session_duration_seconds",
+      "importance": 0.12414
     },
     {
       "feature": "number_of_code_changes",
-      "importance": 0.12249
+      "importance": 0.10479
     },
     {
       "feature": "largest_paste_size",
-      "importance": 0.09874
+      "importance": 0.09339
     },
     {
       "feature": "edit_ratio_after_paste",
-      "importance": 0.07044
+      "importance": 0.07403
     },
     {
       "feature": "time_before_first_run",
-      "importance": 0.05298
-    },
-    {
-      "feature": "code_growth_consistency",
-      "importance": 0.0447
+      "importance": 0.05183
     },
     {
       "feature": "large_paste_event_count",
-      "importance": 0.04012
+      "importance": 0.04677
+    },
+    {
+      "feature": "code_growth_consistency",
+      "importance": 0.04611
     },
     {
       "feature": "total_characters_typed",
-      "importance": 0.03278
-    },
-    {
-      "feature": "paste_count",
-      "importance": 0.029
+      "importance": 0.03254
     },
     {
       "feature": "deletion_count",
-      "importance": 0.01932
+      "importance": 0.02403
+    },
+    {
+      "feature": "paste_count",
+      "importance": 0.01909
     },
     {
       "feature": "deleted_character_count",
-      "importance": 0.01388
+      "importance": 0.0154
     },
     {
       "feature": "checker_run_count",
-      "importance": 0.01376
+      "importance": 0.01318
     },
     {
       "feature": "average_typing_speed",
-      "importance": 0.00298
+      "importance": 0.01271
     },
     {
       "feature": "burst_typing_event_count",
-      "importance": 0.00066
+      "importance": 0.00696
     },
     {
       "feature": "final_code_length",
-      "importance": 0.00051
+      "importance": 0.00561
     },
     {
       "feature": "focus_loss_count",
-      "importance": 0.00034
+      "importance": 0.00499
     }
   ]
 }

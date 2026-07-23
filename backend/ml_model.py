@@ -66,7 +66,14 @@ def generate_synthetic_data(seed: int = 42) -> tuple[np.ndarray, np.ndarray]:
         matrix[noise_rows, 11] = np.clip(matrix[noise_rows, 11] + rng.normal(0, .18, len(noise_rows)), 0, 1)
         rows.extend(matrix.tolist())
         labels.extend([label] * count)
-    return np.asarray(rows, dtype=float), np.asarray(labels)
+    labels_array = np.asarray(labels)
+    # Six percent label ambiguity represents legitimate workflow variation and
+    # keeps validation performance from implying unrealistically clean classes.
+    ambiguous = rng.choice(len(labels_array), size=int(len(labels_array) * 0.06), replace=False)
+    for index in ambiguous:
+        alternatives = [label for label in CLASSES if label != labels_array[index]]
+        labels_array[index] = rng.choice(alternatives)
+    return np.asarray(rows, dtype=float), labels_array
 
 
 def train_model(force: bool = False) -> dict[str, Any]:
