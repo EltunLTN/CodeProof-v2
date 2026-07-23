@@ -1,4 +1,5 @@
 import type { BehaviourFeatures, RiskResult } from "./types";
+import { isHighConfidenceFullPaste } from "./behaviour";
 
 export const riskLevel = (risk: number) =>
   risk < 30
@@ -26,6 +27,8 @@ export function finalEvaluation(correctness: number, risk: number) {
 
 export function explainRisk(features: BehaviourFeatures): string[] {
   const reasons: string[] = [];
+  if (features.initial_full_solution_paste)
+    reasons.push("The first meaningful action was a full-solution paste.");
   if (features.paste_ratio >= 0.7)
     reasons.push(`${Math.round(features.paste_ratio * 100)}% of inserted code was pasted.`);
   else if (features.paste_ratio >= 0.3)
@@ -35,7 +38,9 @@ export function explainRisk(features: BehaviourFeatures): string[] {
   if (features.largest_paste_size >= 120)
     reasons.push(`A ${Math.round(features.largest_paste_size)}-character block was inserted at once.`);
   if (features.time_before_first_run > 0 && features.time_before_first_run < 25)
-    reasons.push(`The first checker run happened after ${Math.round(features.time_before_first_run)} seconds.`);
+    reasons.push(features.time_before_first_run < 1
+      ? "The first checker run happened in under one second."
+      : `The first checker run happened after ${Math.round(features.time_before_first_run)} seconds.`);
   if (features.edit_ratio_after_paste < 0.12 && features.total_characters_pasted > 40)
     reasons.push("Very few modifications were made after pasted content.");
   if (features.checker_run_count <= 1)
@@ -50,6 +55,16 @@ export function explainRisk(features: BehaviourFeatures): string[] {
 }
 
 export function localRiskPrediction(features: BehaviourFeatures): RiskResult {
+  if (isHighConfidenceFullPaste(features)) {
+    return {
+      predicted_class: "suspicious",
+      probabilities: { normal: 0, assisted: 0, suspicious: 1 },
+      risk_score: 100,
+      risk_level: "Very High Risk",
+      explanations: explainRisk(features),
+      feature_values: features,
+    };
+  }
   const suspiciousSignals =
     features.paste_ratio * 44 +
     Math.min(features.largest_paste_size / 8, 25) +

@@ -1,1 +1,1 @@
-"""CodeProof AI local backend."""
+"""Sherlock AI local backend."""

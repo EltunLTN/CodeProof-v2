@@ -1,4 +1,4 @@
-"""Dependency-light JSON API for CodeProof AI."""
+"""Dependency-light JSON API for Sherlock AI."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ if str(BACKEND_DIR) not in sys.path:
 
 from checker import check_submission
 from ml_model import EVALUATION_PATH, predict, train_model
-from scoring import final_score
+from scoring import final_score, is_high_confidence_full_paste
 from tasks import TASKS
 
 DATA_DIR = BACKEND_DIR / "data"
@@ -27,7 +27,13 @@ def load_attempts() -> list[dict[str, Any]]:
     if not ATTEMPTS_PATH.exists():
         return []
     try:
-        return json.loads(ATTEMPTS_PATH.read_text(encoding="utf-8"))
+        attempts = json.loads(ATTEMPTS_PATH.read_text(encoding="utf-8"))
+        titles = {int(task["id"]): str(task["title"]) for task in TASKS}
+        for attempt in attempts:
+            task_id = int(attempt.get("taskId", 0) or 0)
+            if task_id in titles:
+                attempt["task"] = titles[task_id]
+        return attempts
     except (json.JSONDecodeError, OSError):
         return []
 
@@ -61,7 +67,7 @@ def analytics() -> dict[str, Any]:
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "CodeProofAI/1.0"
+    server_version = "SherlockAI/1.0"
 
     def _headers(self, status: int = 200) -> None:
         self.send_response(status)
@@ -87,7 +93,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         path = urlparse(self.path).path
         if path == "/api/health":
-            self._json({"status": "ok", "service": "CodeProof AI local API"})
+            self._json({"status": "ok", "service": "Sherlock AI local API"})
         elif path == "/api/tasks":
             self._json(TASKS)
         elif path == "/api/analytics":
@@ -106,7 +112,11 @@ class Handler(BaseHTTPRequestHandler):
             elif path == "/api/risk":
                 duration = float(body.get("session_duration_seconds", 0))
                 changes = float(body.get("number_of_code_changes", 0))
-                if duration < 15 and changes < 5:
+                if (
+                    duration < 15
+                    and changes < 5
+                    and not is_high_confidence_full_paste(body)
+                ):
                     self._json({"error": "Not enough activity data yet."}, 422)
                 else:
                     self._json(predict(body))
@@ -131,11 +141,11 @@ def main() -> None:
     evaluation = train_model()
     print(f"Validation accuracy: {evaluation['accuracy']:.1%} | F1: {evaluation['f1_score']:.1%}")
     server = ThreadingHTTPServer(("127.0.0.1", 8000), Handler)
-    print("CodeProof AI API running at http://127.0.0.1:8000")
+    print("Sherlock AI API running at http://127.0.0.1:8000")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nStopping CodeProof AI API.")
+        print("\nStopping Sherlock AI API.")
     finally:
         server.server_close()
 

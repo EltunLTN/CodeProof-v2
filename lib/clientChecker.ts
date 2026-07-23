@@ -76,7 +76,7 @@ function browserDemoChecker(taskId: number, code: string): CheckerResult {
   const submitted = normalize(code);
   let ratio = 0;
   if (taskId === 1) {
-    ratio = /print\([""]CodeProofAIiswatchingtheprocess\.[""]\)/.test(submitted) ? 1 : 0;
+    ratio = /print\([""]SherlockAIiswatchingtheprocess\.[""]\)/.test(submitted) ? 1 : 0;
   } else {
     const signals: Record<number, RegExp[]> = {
       2: [/defcheck_number\(number\):/, /%2/, /Even/, /Odd/, /return/],

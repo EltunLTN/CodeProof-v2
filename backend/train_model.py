@@ -1,4 +1,4 @@
-"""Train and save the reproducible CodeProof AI model."""
+"""Train and save the reproducible Sherlock AI model."""
 
 try:
     from .ml_model import EVALUATION_PATH, MODEL_PATH, train_model

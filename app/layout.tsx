@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
 });
 
@@ -18,16 +18,17 @@ export async function generateMetadata(): Promise<Metadata> {
   const protocol = requestHeaders.get("x-forwarded-proto") ?? "http";
   const host = requestHeaders.get("host") ?? "localhost:3000";
   const origin = `${protocol}://${host}`;
-  const title = "CodeProof AI — Coding Assessment Intelligence";
+  const title = "Sherlock AI — Code Forensics";
   const description =
-    "Evaluate code correctness and understand coding behaviour with an explainable, instructor-led workflow.";
+    "Every code submission leaves a trace. Investigate correctness and coding behaviour through an explainable, instructor-led workflow.";
   return {
     title,
     description,
+    icons: { icon: "/favicon.svg" },
     openGraph: {
       title,
       description,
-      images: [{ url: `${origin}/og.png`, width: 1730, height: 909 }],
+      images: [{ url: `${origin}/og.png`, width: 1672, height: 941 }],
     },
     twitter: {
       card: "summary_large_image",
@@ -46,7 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${manrope.variable} ${geistMono.variable} antialiased`}
       >
         {children}
       </body>

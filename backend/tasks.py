@@ -6,7 +6,7 @@ Correct solutions stay on the backend and are used only by automated tests.
 TASKS = [
     {
         "id": 1,
-        "title": "Hello, CodeProof",
+        "title": "Hello, Sherlock",
         "difficulty": "Short",
         "points": 10,
         "total_tests": 2,
@@ -82,7 +82,7 @@ TEST_CASES = {
 }
 
 CORRECT_SOLUTIONS = {
-    1: 'print("CodeProof AI is watching the process.")\n',
+    1: 'print("Sherlock AI is watching the process.")\n',
     2: 'def check_number(number):\n    return "Even" if number % 2 == 0 else "Odd"\n',
     3: "def word_frequency(text):\n    result = {}\n    for word in text.lower().split():\n        result[word] = result.get(word, 0) + 1\n    return result\n",
     4: 'def analyze_scores(scores):\n    if not scores:\n        return {"average": 0, "minimum": None, "maximum": None, "passed_count": 0, "failed_count": 0}\n    return {"average": round(sum(scores) / len(scores), 2), "minimum": min(scores), "maximum": max(scores), "passed_count": sum(s >= 50 for s in scores), "failed_count": sum(s < 50 for s in scores)}\n',

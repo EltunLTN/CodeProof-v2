@@ -13,9 +13,9 @@ from sklearn.metrics import accuracy_score, confusion_matrix, precision_recall_f
 from sklearn.model_selection import train_test_split
 
 try:
-    from .scoring import explain, risk_level
+    from .scoring import explain, is_high_confidence_full_paste, risk_level
 except ImportError:
-    from scoring import explain, risk_level
+    from scoring import explain, is_high_confidence_full_paste, risk_level
 
 
 FEATURES = [
@@ -40,7 +40,7 @@ FEATURES = [
 ]
 CLASSES = ["normal", "assisted", "suspicious"]
 MODEL_DIR = Path(__file__).resolve().parent / "model"
-MODEL_PATH = MODEL_DIR / "codeproof_rf.joblib"
+MODEL_PATH = MODEL_DIR / "sherlock_rf.joblib"
 EVALUATION_PATH = MODEL_DIR / "evaluation.json"
 
 
@@ -120,6 +120,17 @@ def train_model(force: bool = False) -> dict[str, Any]:
 
 
 def predict(features: dict[str, Any]) -> dict[str, Any]:
+    if is_high_confidence_full_paste(features):
+        return {
+            "predicted_class": "suspicious",
+            "probabilities": {"normal": 0.0, "assisted": 0.0, "suspicious": 1.0},
+            "risk_score": 100.0,
+            "risk_level": "Very High Risk",
+            "explanations": explain(features),
+            "feature_values": {
+                name: float(features.get(name, 0) or 0) for name in FEATURES
+            },
+        }
     if not MODEL_PATH.exists():
         train_model()
     bundle = joblib.load(MODEL_PATH)

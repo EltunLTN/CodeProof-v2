@@ -1,5 +1,5 @@
-import CodeProofApp from "../components/CodeProofApp";
+import SherlockApp from "../components/SherlockApp";
 
 export default function Home() {
-  return <CodeProofApp />;
+  return <SherlockApp />;
 }

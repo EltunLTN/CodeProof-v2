@@ -97,7 +97,7 @@ try:
     if {task_id} == 1:
         output = stream.getvalue()
         payload["results"] = [
-            {{"name": "Exact output", "passed": output.rstrip("\\n") == "CodeProof AI is watching the process.", "visible": True, "expected": "CodeProof AI is watching the process.", "actual": output.rstrip("\\n"), "message": "Passed" if output.rstrip("\\n") == "CodeProof AI is watching the process." else "Output did not match exactly."}},
+            {{"name": "Exact output", "passed": output.rstrip("\\n") == "Sherlock AI is watching the process.", "visible": True, "expected": "Sherlock AI is watching the process.", "actual": output.rstrip("\\n"), "message": "Passed" if output.rstrip("\\n") == "Sherlock AI is watching the process." else "Output did not match exactly."}},
             {{"name": "Trailing newline", "passed": output.endswith("\\n") and output.count("\\n") == 1, "visible": True, "expected": "one trailing newline", "actual": repr(output[-2:]), "message": "Passed" if output.endswith("\\n") and output.count("\\n") == 1 else "Expected exactly one newline."}},
         ]
     else:
@@ -131,7 +131,7 @@ def check_submission(task_id: int, code: str, timeout_seconds: float = 2.0) -> d
     encoded = base64.b64encode(code.encode("utf-8")).decode("ascii")
     runner = _runner_source(task_id, encoded)
     try:
-        with tempfile.TemporaryDirectory(prefix="codeproof_") as directory:
+        with tempfile.TemporaryDirectory(prefix="sherlock_") as directory:
             path = Path(directory) / "runner.py"
             path.write_text(runner, encoding="utf-8")
             runner_env = {

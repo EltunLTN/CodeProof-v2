@@ -3,17 +3,17 @@ import type { Task } from "./types";
 export const TASKS: Task[] = [
   {
     id: 1,
-    title: "Hello, CodeProof",
+    title: "Hello, Sherlock",
     difficulty: "Short",
     points: 10,
     description:
       "Write a Python program that prints the required sentence exactly once.",
     requirements: [
       "Use the print function",
-      "Print exactly: CodeProof AI is watching the process.",
+      "Print exactly: Sherlock AI is watching the process.",
       "Include the newline produced by print",
     ],
-    example: '$ python solution.py\nCodeProof AI is watching the process.',
+    example: '$ python solution.py\nSherlock AI is watching the process.',
     starterCode: "# Write your code here\n",
     totalTests: 2,
     visibleTests: ["Exact output", "Trailing newline"],
@@ -102,7 +102,7 @@ export const TASKS: Task[] = [
 ];
 
 export const CANONICAL_SOLUTIONS: Record<number, string> = {
-  1: 'print("CodeProof AI is watching the process.")\n',
+  1: 'print("Sherlock AI is watching the process.")\n',
   2: 'def check_number(number):\n    return "Even" if number % 2 == 0 else "Odd"\n',
   3: "def word_frequency(text):\n    result = {}\n    for word in text.lower().split():\n        result[word] = result.get(word, 0) + 1\n    return result\n",
   4: "def analyze_scores(scores):\n    if not scores:\n        return {\"average\": 0, \"minimum\": None, \"maximum\": None, \"passed_count\": 0, \"failed_count\": 0}\n    return {\"average\": round(sum(scores) / len(scores), 2), \"minimum\": min(scores), \"maximum\": max(scores), \"passed_count\": sum(s >= 50 for s in scores), \"failed_count\": sum(s < 50 for s in scores)}\n",

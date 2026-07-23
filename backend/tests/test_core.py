@@ -4,7 +4,7 @@ import unittest
 
 from backend.checker import check_submission
 from backend.ml_model import CLASSES, FEATURES, generate_synthetic_data, predict, train_model
-from backend.scoring import explain, final_score, risk_level
+from backend.scoring import explain, final_score, is_high_confidence_full_paste, risk_level
 from backend.tasks import CORRECT_SOLUTIONS
 
 
@@ -81,6 +81,20 @@ class ScoringTests(unittest.TestCase):
         self.assertGreaterEqual(len(reasons), 3)
         self.assertTrue(any("94%" in reason for reason in reasons))
 
+    def test_high_confidence_full_paste_rule_is_narrow(self):
+        evidence = {
+            "initial_full_solution_paste": True,
+            "paste_ratio": 1,
+            "largest_paste_size": 420,
+            "time_before_first_run": 8,
+            "checker_run_count": 1,
+            "edit_ratio_after_paste": 0,
+            "meaningful_manual_edit_count": 0,
+        }
+        self.assertTrue(is_high_confidence_full_paste(evidence))
+        evidence["time_before_first_run"] = 31
+        self.assertFalse(is_high_confidence_full_paste(evidence))
+
 
 class ModelTests(unittest.TestCase):
     @classmethod
@@ -117,6 +131,20 @@ class ModelTests(unittest.TestCase):
         self.assertLess(normal_result["risk_score"], suspicious_result["risk_score"])
         self.assertLess(normal_result["risk_score"], 30)
         self.assertGreater(suspicious_result["risk_score"], 70)
+
+    def test_immediate_full_solution_paste_is_overridden_to_100(self):
+        result = predict({
+            "initial_full_solution_paste": True,
+            "paste_ratio": 1,
+            "largest_paste_size": 410,
+            "time_before_first_run": 7,
+            "checker_run_count": 1,
+            "edit_ratio_after_paste": 0,
+            "meaningful_manual_edit_count": 0,
+        })
+        self.assertEqual(result["risk_score"], 100)
+        self.assertEqual(result["predicted_class"], "suspicious")
+        self.assertEqual(result["probabilities"]["suspicious"], 1)
 
 
 if __name__ == "__main__":

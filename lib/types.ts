@@ -54,6 +54,48 @@ export type BehaviourFeatures = {
   final_code_length: number;
   large_paste_event_count: number;
   burst_typing_event_count: number;
+  first_meaningful_action: "typing" | "paste" | "bulk-insert" | "deletion" | null;
+  initial_bulk_insert_size: number;
+  initial_bulk_insert_seconds: number;
+  initial_full_solution_paste: boolean;
+  first_action_was_paste: boolean;
+  meaningful_manual_edit_count: number;
+  characters_changed_after_paste: number;
+};
+
+export type NativePasteSignal = {
+  id: string;
+  timestamp: number;
+  textLength: number;
+  previousCodeLength: number;
+  expectedNewCodeLength: number;
+  taskId: number;
+  elapsedSeconds: number;
+};
+
+export type ActivityEventType =
+  | "task-start"
+  | "typed"
+  | "edited"
+  | "deleted"
+  | "paste"
+  | "large-paste"
+  | "very-large-paste"
+  | "checker-run"
+  | "error"
+  | "passed"
+  | "reset";
+
+export type ActivityEvent = {
+  id: string;
+  type: ActivityEventType;
+  timestamp: number;
+  charactersAdded: number;
+  charactersRemoved: number;
+  currentCodeLength: number;
+  taskId: number;
+  elapsedSeconds: number;
+  source: "system" | "keyboard" | "clipboard" | "transaction" | "checker";
 };
 
 export type RiskResult = {
@@ -79,7 +121,7 @@ export type Attempt = {
 
 export type TaskProgress = {
   code: string;
-  status: "not-started" | "in-progress" | "completed";
+  status: "not-started" | "in-progress" | "completed" | "review-recommended";
   correctness: number | null;
   risk: number | null;
   finalScore: number | null;

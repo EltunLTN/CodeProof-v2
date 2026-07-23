@@ -1,8 +1,8 @@
-# CodeProof AI
+# Sherlock AI
 
 **Evaluate the code. Understand the process.**
 
-CodeProof AI is a presentation-ready academic coding assessment demo. It checks whether submitted Python code is correct and separately models the behavioural pattern of the coding session. The result is an explainable decision-support report for an instructor—not an automatic accusation.
+Sherlock AI is a presentation-ready code-forensics assessment demo. Every code submission leaves a trace: the product verifies Python correctness and separately models the behavioural pattern of the coding session. The result is an explainable case report for an instructor—not an automatic accusation.
 
 > This demo does not prove academic misconduct. It only identifies patterns that may require instructor review.
 
@@ -10,7 +10,7 @@ CodeProof AI is a presentation-ready academic coding assessment demo. It checks 
 
 Traditional autograders answer “does the code pass?” but not “how did the solution develop?” A solution can be correct while the surrounding behaviour still warrants a conversation, and a paste event can be completely legitimate after substantial editing and testing.
 
-CodeProof AI keeps those questions separate:
+Sherlock AI keeps those questions separate:
 
 1. A timeout-bounded Python checker measures correctness.
 2. Aggregate editor events become 18 behavioural features.
@@ -128,7 +128,7 @@ Task definitions and hidden test cases live in [`backend/tasks.py`](backend/task
 
 | Task | Size | Points | Tests |
 |---|---:|---:|---:|
-| Hello, CodeProof | Short | 10 | 2 |
+| Hello, Sherlock | Short | 10 | 2 |
 | Even or Odd | Short | 15 | 5 |
 | Count Word Frequency | Medium | 20 | 5 |
 | Student Result Analyzer | Long | 25 | 6 |
@@ -153,7 +153,7 @@ This is a reasonable local educational demo guardrail, not a production security
 
 ## Behaviour feature definitions
 
-Feature extraction is performed live in [`components/CodeProofApp.tsx`](components/CodeProofApp.tsx). Only aggregate events are stored; individual keys are never recorded.
+Feature extraction is performed live through [`lib/behaviour.ts`](lib/behaviour.ts) and [`components/SherlockApp.tsx`](components/SherlockApp.tsx). Native clipboard events and editor transaction analysis are deduplicated, starter code is excluded, and synchronous refs ensure the model receives the newest evidence. Only aggregate events are stored; individual keys are never recorded.
 
 | Feature | Definition |
 |---|---|
@@ -180,7 +180,7 @@ Feature extraction is performed live in [`components/CodeProofApp.tsx`](componen
 
 Behavioural session data is converted into numeric features. A supervised Random Forest classifier learns overlapping patterns in labelled synthetic sessions. Its class probabilities are converted into a continuous risk score, and predictions are explained with readable behavioural indicators. The correctness score and probability-based risk score are then combined into the final evaluation.
 
-The model code is in [`backend/ml_model.py`](backend/ml_model.py), the training entry point is [`backend/train_model.py`](backend/train_model.py), and the saved model is [`backend/model/codeproof_rf.joblib`](backend/model/codeproof_rf.joblib).
+The model code is in [`backend/ml_model.py`](backend/ml_model.py), the training entry point is [`backend/train_model.py`](backend/train_model.py), and the saved model is [`backend/model/sherlock_rf.joblib`](backend/model/sherlock_rf.joblib). A narrow deterministic safeguard returns 100% behaviour risk only for a high-confidence initial full-solution paste (at least 100 characters, at least 90% paste ratio, first run within 20 seconds, and almost no follow-up editing).
 
 ### Synthetic training data
 
@@ -295,7 +295,7 @@ For a report or slide deck, capture:
 ## Project structure
 
 ```text
-codeproof-ai/
+sherlock-ai/
 ├── app/                       React route, layout, and global design system
 ├── components/                Interactive product UI and event tracker
 ├── lib/                       Tasks, scoring, simulations, API client, types
