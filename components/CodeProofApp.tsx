@@ -80,10 +80,13 @@ function CodeEditor({ value, onChange, onPaste, onBlur }: {
           onKeyDown={(event) => {
             if (event.key === "Tab") {
               event.preventDefault();
-              const start = event.currentTarget.selectionStart;
-              const end = event.currentTarget.selectionEnd;
+              const editor = event.currentTarget;
+              const start = editor.selectionStart;
+              const end = editor.selectionEnd;
               onChange(`${value.slice(0, start)}    ${value.slice(end)}`);
-              requestAnimationFrame(() => { event.currentTarget.selectionStart = event.currentTarget.selectionEnd = start + 4; });
+              requestAnimationFrame(() => {
+                editor.selectionStart = editor.selectionEnd = start + 4;
+              });
             }
           }}
         />
